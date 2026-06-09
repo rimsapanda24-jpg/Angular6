@@ -1,0 +1,62 @@
+<div class="crud-container">
+  <h2>Student Management System (CRUD)</h2>
+
+  <div class="form-card">
+    <h3>{{ isEditMode ? 'Update Student Details' : 'Add New Student' }}</h3>
+    <form #studentForm="ngForm" (ngSubmit)="saveStudent(studentForm)">
+      
+      <div class="input-group">
+        <label>Full Name:</label>
+        <input type="text" [(ngModel)]="currentStudent.name" name="name" required placeholder="Enter name">
+      </div>
+      
+      <div class="input-group">
+        <label>Email Address:</label>
+        <input type="email" [(ngModel)]="currentStudent.email" name="email" required placeholder="Enter email">
+      </div>
+      
+      <div class="input-group">
+        <label>Course Name:</label>
+        <input type="text" [(ngModel)]="currentStudent.course" name="course" required placeholder="Enter course">
+      </div>
+      
+      <div class="btn-group">
+        <button type="submit" [disabled]="!studentForm.valid" class="save-btn">
+          {{ isEditMode ? 'Update' : 'Add Student' }}
+        </button>
+        @if (isEditMode) {
+          <button type="button" class="cancel-btn" (click)="resetForm(studentForm)">Cancel</button>
+        }
+      </div>
+    </form>
+  </div>
+
+  <h3>Registered Students List</h3>
+  <table class="student-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (student of students(); track student.id) {
+        <tr>
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.course }}</td>
+          <td>
+            <button class="edit-btn" (click)="editStudent(student)">Edit</button>
+            <button class="delete-btn" (click)="deleteStudent(student.id)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" class="empty-row">No records found. Add some students above!</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
